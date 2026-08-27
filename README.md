@@ -1,25 +1,42 @@
-# Lombok Idjo Madiun - Website Resmi & Reservasi
+# Lombok Idjo Madiun - Modern Web App (Next.js)
 
-Website restoran multi-page responsif dan modern untuk **Lombok Idjo Madiun** (Jl. Kalimantan No. 36, Madiun).
+Website resmi dan sistem pemesanan modern **Rumah Makan Lombok Idjo Madiun** berbasis **Next.js (App Router, TypeScript, Tailwind CSS)**.
 
-## 🌟 Fitur Utama
-- **Multi-Page Architecture**:
-  - `index.html`: Beranda utama, menu unggulan, nilai tradisi, dan testimoni.
-  - `menu.html`: Daftar menu lengkap, modal detail hidangan, dan buku menu fisik komprehensif.
-  - `tentang.html`: Cerita perjalanan, filosofi sambal uleg mendadak, dan 4 pilar keaslian.
-  - `reservasi.html`: Formulir reservasi meja interaktif dengan pemilihan area & sesi jam.
-  - `event.html`: Paket ruang VIP, gathering korporat, arisan, dan perayaan keluarga.
-  - `lokasi.html`: Jam operasional, kontak WhatsApp, dan petunjuk rute Google Maps.
-  - `admin.html`: Dashboard manajemen reservasi meja dan antrean tamu.
-- **Desain & Estetika**:
-  - Mengusung tema khas Lombok Idjo (Nuansa hijau alami Nusantara).
-  - Menggunakan Tailwind CSS, Google Fonts (*Playfair Display* & *Inter*), dan Material Symbols.
-  - Ergonomis di perangkat mobile & tablet tanpa scroll berlebihan.
+## 🚀 Fitur Utama
 
-## 🚀 Cara Menjalankan
-Buka file `index.html` langsung di browser, atau gunakan static web server lokal:
+1. **Digital Menu**: Katalog 18+ masakan khas dengan rincian porsi, level pedas, dan status ketersediaan live.
+2. **QR Ordering Per Meja**: Sesi pemesanan terkunci per meja fisik (`/order/[table]`), catatan khusus bumbu, floating cart, kalkulasi PB1 (10%), dan Live 4-Step Status Tracker.
+3. **Reservasi Kalender**: Pemilihan tanggal bulanan, slot waktu (11:00 - 20:30), kapasitas tamu (Indoor AC, VIP, Gazebo), dan booking pass instan via WhatsApp.
+4. **Kasir POS & Kitchen Display**: Live feed pesanan masuk, alur status masakan, saklar stok menu, dan cetak struk kasir.
+5. **Table Management & QR Generator**: Layout meja, status okupansi, dan generator standing tent card QR meja fisik siap cetak.
+6. **Proposal Eksekutif**: Halaman proposal siap cetak / simpan PDF (`/proposal`) untuk presentasi ke manajemen.
+
+## 🛠️ Menjalankan Project
+
 ```bash
-npx serve .
-# atau
-python -m http.server 3000
+# Install dependencies
+npm install
+
+# Jalankan server development
+npm run dev
+
+# Build produksi
+npm run build
+npm run start
 ```
+
+## 🌐 Struktur Routing
+
+- `/` - Beranda Utama
+- `/menu` - Daftar Menu Digital
+- `/order` - Panduan & Simulator Scan QR Meja
+- `/order/[table]` - Sesi Pemesanan Meja Terkunci (cth: `/order/meja-03`)
+- `/reservasi` - Reservasi Meja Kalender
+- `/dashboard` - Overview Metrik & Omzet
+- `/dashboard/orders` - Kasir POS & Live Kitchen Feed
+- `/dashboard/reservations` - Manajemen Reservasi Tamu
+- `/dashboard/menu` - Saklar Stok Menu Digital
+- `/dashboard/tables` - Table Management & Standing Tent Card QR Generator
+- `/dashboard/reports` - Laporan Penjualan & Top Menu
+- `/proposal` - Dokumen Proposal Eksekutif Siap PDF
+- `/tentang`, `/event`, `/lokasi` - Halaman Informasi Pendukung
