@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+  <title>Paket Event & Rombongan | Lombok Idjo Madiun</title>
+  
+  <meta name="theme-color" content="#34622f"/>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#245a27',           /* Lombok Idjo Deep Green */
+            'primary-container': '#2f7033', /* Rich Leaf Green */
+            'on-primary': '#ffffff',
+            'on-primary-container': '#dcfce7',
+            'primary-fixed': '#bbf7d0',
+            secondary: '#366839',         /* Natural Green */
+            'secondary-container': '#d1f4cd',
+            'on-secondary': '#ffffff',
+            tertiary: '#85532a',          /* Warm Clay Earth Accent */
+            background: '#f7faf6',        /* Fresh Sage Green Tint Background */
+            'on-background': '#152416',
+            surface: '#f7faf6',
+            'surface-container-lowest': '#ffffff',
+            'surface-container-low': '#eff6ed',
+            'surface-container': '#e6f0e4',
+            'surface-container-high': '#dce8da',
+            'on-surface': '#152416',
+            'on-surface-variant': '#3a4b3b',
+            'inverse-surface': '#162f18', /* Deep Bamboo Green */
+            outline: '#6d826e',
+            'outline-variant': '#cad8c8',
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-background text-on-background font-sans antialiased">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 w-full z-50 bg-background/95 backdrop-blur-md border-b border-outline-variant/30 h-20 flex items-center px-4 sm:px-8 justify-between">
+    <a href="../index.html" class="flex items-center gap-3">
+      <img alt="Logo" class="h-11 sm:h-12 w-11 sm:w-12 object-contain rounded-full shadow-xs" src="../logo.png"/>
+      <span class="font-serif text-xl font-bold text-primary">Lombok Idjo Madiun</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-8 text-sm">
+      <a href="../index.html" class="text-on-surface-variant hover:text-primary">Beranda</a>
+      <a href="../menu.html" class="text-on-surface-variant hover:text-primary">Daftar Menu</a>
+      <a href="../event.html" class="text-primary font-semibold">Event & Paket</a>
+      <a href="../lokasi.html" class="text-on-surface-variant hover:text-primary">Lokasi</a>
+    </nav>
+    <a href="../reservasi.html" class="bg-primary text-on-primary px-6 py-2.5 rounded-xl font-semibold text-sm shadow-md">
+      Reservasi Meja
+    </a>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-8 py-12">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-on-surface mb-3">Paket Event & Rombongan</h1>
+      <p class="text-on-surface-variant text-sm">Sedia ruang VIP, fasilitas proyektor, sound system, dan paket hidangan keluarga hemat.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/30 shadow-sm flex flex-col">
+        <h3 class="font-serif text-xl font-bold mb-2">Corporate Meeting</h3>
+        <p class="text-xs text-on-surface-variant mb-6">Ruang privat ber-AC dengan proyektor untuk presentasi kerja.</p>
+        <a href="https://wa.me/6281234567890" target="_blank" class="mt-auto bg-surface-container text-primary font-bold py-2.5 rounded-xl text-center text-xs">Tanya Paket Meeting</a>
+      </div>
+      <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/30 shadow-sm flex flex-col">
+        <h3 class="font-serif text-xl font-bold mb-2">Arisan & Keluarga</h3>
+        <p class="text-xs text-on-surface-variant mb-6">Meja panjang tematik dengan sajian menu family sharing hemat.</p>
+        <a href="../reservasi.html" class="mt-auto bg-primary text-on-primary font-bold py-2.5 rounded-xl text-center text-xs">Reservasi Arisan</a>
+      </div>
+      <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/30 shadow-sm flex flex-col">
+        <h3 class="font-serif text-xl font-bold mb-2">Ulang Tahun & Syukuran</h3>
+        <p class="text-xs text-on-surface-variant mb-6">Paket perayaan momen bahagia dengan opsi tumpeng nasi kuning.</p>
+        <a href="https://wa.me/6281234567890" target="_blank" class="mt-auto bg-surface-container text-primary font-bold py-2.5 rounded-xl text-center text-xs">Tanya Paket Syukuran</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="w-full bg-surface-container-low py-8 border-t border-outline-variant/30 text-center text-xs text-on-surface-variant">
+    <p>&copy; 2024 Lombok Idjo Madiun. Seluruh hak cipta dilindungi.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Admin Dashboard | Lombok Idjo Madiun - Manajemen Reservasi</title>
+  
+  <meta name="theme-color" content="#34622f"/>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#245a27',           /* Lombok Idjo Deep Green */
+            'primary-container': '#2f7033', /* Rich Leaf Green */
+            'on-primary': '#ffffff',
+            'on-primary-container': '#dcfce7',
+            'primary-fixed': '#bbf7d0',
+            'primary-fixed-dim': '#86efac',
+            'on-primary-fixed': '#052e16',
+            'on-primary-fixed-variant': '#14532d',
+            secondary: '#366839',         /* Natural Green */
+            'secondary-container': '#d1f4cd',
+            'on-secondary': '#ffffff',
+            'on-secondary-container': '#1b431e',
+            'secondary-fixed': '#d1f4cd',
+            'secondary-fixed-dim': '#a7e3a1',
+            tertiary: '#85532a',          /* Warm Clay Earth Accent */
+            'tertiary-container': '#a06737',
+            'on-tertiary': '#ffffff',
+            'on-tertiary-container': '#fdf6ed',
+            background: '#f7faf6',        /* Fresh Sage Green Tint Background */
+            'on-background': '#152416',
+            surface: '#f7faf6',
+            'surface-dim': '#e4ece2',
+            'surface-bright': '#ffffff',
+            'surface-container-lowest': '#ffffff',
+            'surface-container-low': '#eff6ed',
+            'surface-container': '#e6f0e4',
+            'surface-container-high': '#dce8da',
+            'surface-container-highest': '#d2dfcf',
+            'on-surface': '#152416',
+            'on-surface-variant': '#3a4b3b',
+            'inverse-surface': '#162f18', /* Deep Bamboo Green */
+            'inverse-on-surface': '#edf7ec',
+            outline: '#6d826e',
+            'outline-variant': '#cad8c8',
+            error: '#ba1a1a',
+            'error-container': '#ffdad6',
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface-dim font-sans text-on-surface antialiased flex min-h-screen">
+
+  <!-- SIDEBAR (Desktop) -->
+  <aside class="w-64 bg-surface-container border-r border-outline-variant/30 flex flex-col justify-between shrink-0 hidden md:flex">
+    <div>
+      <!-- Brand Header -->
+      <div class="h-20 px-6 flex items-center gap-3 border-b border-outline-variant/30">
+        <img alt="Lombok Idjo Logo" class="h-9 w-9 object-contain rounded-full shadow-xs" src="logo.png"/>
+        <div class="flex flex-col">
+          <span class="font-serif text-lg font-bold text-primary leading-tight">Lombok Idjo</span>
+          <span class="text-[10px] text-tertiary uppercase font-bold tracking-widest">Admin Portal</span>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="p-4 space-y-1.5 text-sm font-medium">
+        <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary text-on-primary font-semibold shadow-sm">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+          <span>Daftar Reservasi</span>
+        </a>
+        <a href="index.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-[20px]">storefront</span>
+          <span>Lihat Website</span>
+        </a>
+        <a href="menu.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-[20px]">restaurant_menu</span>
+          <span>Kelola Menu</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+          <span>Pengaturan Meja</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Branch Status Footer -->
+    <div class="p-4 border-t border-outline-variant/30 text-xs text-on-surface-variant">
+      <div class="flex items-center gap-2 mb-1">
+        <span class="w-2 h-2 rounded-full bg-secondary"></span>
+        <span class="font-bold text-on-surface">Cabang Madiun</span>
+      </div>
+      <p class="text-[11px]">Jl. Kalimantan No. 36 Madiun</p>
+    </div>
+  </aside>
+
+  <!-- MAIN DASHBOARD CONTENT -->
+  <div class="flex-1 flex flex-col min-w-0">
+    
+    <!-- Topbar -->
+    <header class="h-20 bg-surface-container-lowest border-b border-outline-variant/30 px-6 flex items-center justify-between shadow-xs">
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="md:hidden flex items-center gap-2 text-primary font-serif font-bold text-lg">
+          <span class="material-symbols-outlined">arrow_back</span>
+          <span>Lombok Idjo</span>
+        </a>
+        <div class="hidden sm:flex items-center gap-2 text-sm text-on-surface-variant">
+          <span class="material-symbols-outlined text-primary text-[20px]">calendar_today</span>
+          <span id="current-date-header" class="font-semibold text-on-surface">Hari Ini</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button id="btn-add-walkin" class="bg-primary hover:bg-primary-container text-on-primary px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 shadow-sm transition-colors">
+          <span class="material-symbols-outlined text-[18px]">add</span>
+          <span>Tambah Reservasi</span>
+        </button>
+        <div class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm">
+          A
+        </div>
+      </div>
+    </header>
+
+    <main class="p-6 sm:p-8 space-y-8 flex-1 overflow-y-auto">
+      
+      <!-- Metrics Overview -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        
+        <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/30 shadow-soft-ambient">
+          <div class="flex justify-between items-start mb-2">
+            <span class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Total Reservasi</span>
+            <span class="material-symbols-outlined text-primary text-2xl">book_online</span>
+          </div>
+          <div id="stat-total" class="font-serif text-3xl font-bold text-on-surface">8</div>
+          <span class="text-xs text-secondary font-medium mt-1 inline-block">Hari ini & Mendatang</span>
+        </div>
+
+        <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/30 shadow-soft-ambient">
+          <div class="flex justify-between items-start mb-2">
+            <span class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Confirmed</span>
+            <span class="material-symbols-outlined text-secondary text-2xl">check_circle</span>
+          </div>
+          <div id="stat-confirmed" class="font-serif text-3xl font-bold text-secondary">6</div>
+          <span class="text-xs text-on-surface-variant mt-1 inline-block">Meja telah diamankan</span>
+        </div>
+
+        <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/30 shadow-soft-ambient">
+          <div class="flex justify-between items-start mb-2">
+            <span class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Pending</span>
+            <span class="material-symbols-outlined text-tertiary text-2xl">hourglass_top</span>
+          </div>
+          <div id="stat-pending" class="font-serif text-3xl font-bold text-tertiary">2</div>
+          <span class="text-xs text-on-surface-variant mt-1 inline-block">Menunggu verifikasi</span>
+        </div>
+
+        <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/30 shadow-soft-ambient">
+          <div class="flex justify-between items-start mb-2">
+            <span class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Tamu Terdaftar</span>
+            <span class="material-symbols-outlined text-primary text-2xl">groups</span>
+          </div>
+          <div id="stat-guests" class="font-serif text-3xl font-bold text-on-surface">36</div>
+          <span class="text-xs text-on-surface-variant mt-1 inline-block">Estimasi kursi terisi</span>
+        </div>
+
+      </section>
+
+      <!-- Reservations Management Table -->
+      <section class="bg-surface-container-lowest rounded-3xl border border-outline-variant/30 shadow-soft-ambient overflow-hidden">
+        
+        <!-- Table Header & Controls -->
+        <div class="p-6 border-b border-surface-container flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <div>
+            <h2 class="font-serif text-xl font-bold text-on-surface">Daftar Reservasi Tamu</h2>
+            <p class="text-xs text-on-surface-variant mt-0.5">Kelola konfirmasi kedatangan dan penataan meja.</p>
+          </div>
+
+          <!-- Filter Tabs & Search -->
+          <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+            <input type="text" id="table-search" placeholder="Cari nama / kode..." class="px-3.5 py-2 rounded-xl bg-surface-container border border-outline-variant/40 text-xs focus:outline-none focus:ring-2 focus:ring-primary"/>
+            <select id="status-filter" class="px-3.5 py-2 rounded-xl bg-surface-container border border-outline-variant/40 text-xs focus:outline-none focus:ring-2 focus:ring-primary font-semibold">
+              <option value="all">Semua Status</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Pending">Pending</option>
+              <option value="Arrived">Telah Hadir</option>
+              <option value="Cancelled">Dibatalkan</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Table Container -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="bg-surface-container text-on-surface-variant font-bold uppercase tracking-wider border-b border-surface-variant">
+                <th class="p-4">Kode Booking</th>
+                <th class="p-4">Nama Pemesan</th>
+                <th class="p-4">Kontak WhatsApp</th>
+                <th class="p-4">Jadwal & Waktu</th>
+                <th class="p-4 text-center">Tamu</th>
+                <th class="p-4">Area & Acara</th>
+                <th class="p-4">Status</th>
+                <th class="p-4 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="reservation-rows" class="divide-y divide-surface-container">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- ADD RESERVATION MODAL -->
+  <div id="add-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
+    <div class="bg-surface rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-outline-variant/30 animate-fadeIn">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="font-serif text-2xl font-bold text-on-surface">Tambah Reservasi Manual</h3>
+        <button id="close-add-modal" class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="manual-add-form" class="space-y-4 text-xs">
+        <div>
+          <label class="block font-bold mb-1">Nama Pemesan *</label>
+          <input type="text" id="manual-name" required placeholder="Cth: Ibu Dian Maharani" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container border border-outline-variant/40"/>
+        </div>
+        <div>
+          <label class="block font-bold mb-1">Nomor WhatsApp *</label>
+          <input type="text" id="manual-phone" required placeholder="+62 812-3344-5566" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container border border-outline-variant/40"/>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold mb-1">Jam Kedatangan</label>
+            <select id="manual-time" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container border border-outline-variant/40">
+              <option value="12:00 WIB">12:00 WIB</option>
+              <option value="12:30 WIB">12:30 WIB</option>
+              <option value="13:00 WIB">13:00 WIB</option>
+              <option value="18:00 WIB" selected>18:00 WIB</option>
+              <option value="18:30 WIB">18:30 WIB</option>
+              <option value="19:00 WIB">19:00 WIB</option>
+              <option value="19:30 WIB">19:30 WIB</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Jumlah Tamu</label>
+            <input type="number" id="manual-guests" min="1" max="100" value="4" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container border border-outline-variant/40"/>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold mb-1">Pilihan Area</label>
+            <select id="manual-area" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container border border-outline-variant/40">
+              <option value="Area Indoor (AC)">Area Indoor (AC)</option>
+              <option value="Area Semi-Outdoor / Gazebo">Area Semi-Outdoor / Gazebo</option>
+              <option value="Ruang VIP Private">Ruang VIP Private</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Jenis Acara</label>
+            <select id="manual-event" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container border border-outline-variant/40">
+              <option value="Makan Bersama">Makan Bersama</option>
+              <option value="Arisan / Kumpul">Arisan / Kumpul</option>
+              <option value="Ulang Tahun">Ulang Tahun</option>
+              <option value="Rapat / Bisnis">Rapat / Bisnis</option>
+            </select>
+          </div>
+        </div>
+        <div class="pt-4 flex gap-3">
+          <button type="button" id="cancel-add-btn" class="flex-1 py-3 rounded-xl bg-surface-container font-bold hover:bg-surface-container-high">Batal</button>
+          <button type="submit" class="flex-1 py-3 rounded-xl bg-primary text-on-primary font-bold hover:bg-primary-container shadow-sm">Simpan Reservasi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT: Admin Table State & Actions -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Default Initial Data
+      const defaultReservations = [
+        { id: 'LBI-MDN-0821', name: 'Budi Santoso', phone: '+62 812-3456-7890', date: 'Hari ini', time: '18:30 WIB', guests: 4, area: 'Area Indoor (AC)', event: 'Makan Bersama', status: 'Confirmed', notes: 'Minta baby chair 1' },
+        { id: 'LBI-MDN-0822', name: 'Rina Melati', phone: '+62 811-9876-5432', date: 'Hari ini', time: '19:00 WIB', guests: 6, area: 'Ruang VIP Private', event: 'Ulang Tahun', status: 'Confirmed', notes: 'Bawa kue sendiri' },
+        { id: 'LBI-MDN-0823', name: 'Agus Hendra', phone: '+62 856-1122-3344', date: 'Hari ini', time: '12:30 WIB', guests: 8, area: 'Area Semi-Outdoor', event: 'Arisan / Kumpul', status: 'Arrived', notes: 'Meja dekat kolam' },
+        { id: 'LBI-MDN-0824', name: 'Dr. Hendarto', phone: '+62 813-7788-9900', date: 'Besok', time: '18:00 WIB', guests: 10, area: 'Ruang VIP Private', event: 'Rapat / Bisnis', status: 'Pending', notes: 'Butuh proyektor' },
+        { id: 'LBI-MDN-0825', name: 'Siti Rahmawati', phone: '+62 878-5544-3322', date: 'Besok', time: '19:30 WIB', guests: 2, area: 'Area Indoor (AC)', event: 'Makan Bersama', status: 'Confirmed', notes: '-' },
+        { id: 'LBI-MDN-0826', name: 'Wahyu Nugroho', phone: '+62 812-9988-7766', date: 'Hari ini', time: '20:00 WIB', guests: 6, area: 'Area Semi-Outdoor', event: 'Makan Bersama', status: 'Confirmed', notes: '-' }
+      ];
+
+      // Load from localStorage or initialize
+      let reservations = [];
+      try {
+        const saved = JSON.parse(localStorage.getItem('lombok_reservations') || 'null');
+        if (saved && saved.length > 0) {
+          reservations = saved;
+        } else {
+          reservations = defaultReservations;
+          localStorage.setItem('lombok_reservations', JSON.stringify(reservations));
+        }
+      } catch(e) {
+        reservations = defaultReservations;
+      }
+
+      const rowsContainer = document.getElementById('reservation-rows');
+      const tableSearch = document.getElementById('table-search');
+      const statusFilter = document.getElementById('status-filter');
+
+      const statTotal = document.getElementById('stat-total');
+      const statConfirmed = document.getElementById('stat-confirmed');
+      const statPending = document.getElementById('stat-pending');
+      const statGuests = document.getElementById('stat-guests');
+
+      function updateStats() {
+        statTotal.textContent = reservations.length;
+        statConfirmed.textContent = reservations.filter(r => r.status === 'Confirmed').length;
+        statPending.textContent = reservations.filter(r => r.status === 'Pending').length;
+        
+        let totalG = 0;
+        reservations.forEach(r => totalG += parseInt(r.guests || 0));
+        statGuests.textContent = totalG;
+      }
+
+      function renderTable() {
+        const query = (tableSearch.value || '').toLowerCase().trim();
+        const status = statusFilter.value;
+
+        rowsContainer.innerHTML = '';
+
+        const filtered = reservations.filter(r => {
+          const matchQuery = r.name.toLowerCase().includes(query) || r.id.toLowerCase().includes(query) || r.phone.includes(query);
+          const matchStatus = (status === 'all' || r.status === status);
+          return matchQuery && matchStatus;
+        });
+
+        if (filtered.length === 0) {
+          rowsContainer.innerHTML = `
+            <tr>
+              <td colspan="8" class="p-8 text-center text-on-surface-variant">
+                Tidak ada data reservasi yang sesuai filter.
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        filtered.forEach((r, idx) => {
+          let statusBadgeClass = 'bg-surface-container text-on-surface-variant';
+          if (r.status === 'Confirmed') statusBadgeClass = 'bg-secondary-container text-on-secondary-container';
+          if (r.status === 'Pending') statusBadgeClass = 'bg-tertiary-fixed text-on-tertiary-fixed-variant';
+          if (r.status === 'Arrived') statusBadgeClass = 'bg-primary-container text-on-primary-container';
+          if (r.status === 'Cancelled') statusBadgeClass = 'bg-error-container text-on-error-container';
+
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-surface-container/50 transition-colors';
+          tr.innerHTML = `
+            <td class="p-4 font-mono font-bold text-primary">#${r.id}</td>
+            <td class="p-4">
+              <div class="font-bold text-on-surface">${r.name}</div>
+              <div class="text-[11px] text-on-surface-variant italic">${r.notes || '-'}</div>
+            </td>
+            <td class="p-4">
+              <a href="https://wa.me/${r.phone.replace(/[^0-9]/g, '')}" target="_blank" class="text-primary hover:underline font-semibold flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px] text-[#25D366]">chat</span>
+                <span>${r.phone}</span>
+              </a>
+            </td>
+            <td class="p-4">
+              <div class="font-bold text-on-surface">${r.time}</div>
+              <div class="text-[11px] text-on-surface-variant">${r.date}</div>
+            </td>
+            <td class="p-4 text-center font-bold text-sm">${r.guests}</td>
+            <td class="p-4">
+              <div class="font-semibold text-on-surface">${r.area}</div>
+              <div class="text-[11px] text-on-surface-variant">${r.event}</div>
+            </td>
+            <td class="p-4">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${statusBadgeClass}">
+                ${r.status}
+              </span>
+            </td>
+            <td class="p-4 text-right">
+              <div class="flex items-center justify-end gap-1.5">
+                <button onclick="toggleStatus(${idx})" class="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary" title="Ubah Status">
+                  <span class="material-symbols-outlined text-[18px]">cached</span>
+                </button>
+                <button onclick="deleteReservation(${idx})" class="p-1.5 rounded-lg bg-surface-container hover:bg-error-container text-error" title="Hapus">
+                  <span class="material-symbols-outlined text-[18px]">delete</span>
+                </button>
+              </div>
+            </td>
+          `;
+          rowsContainer.appendChild(tr);
+        });
+
+        updateStats();
+      }
+
+      window.toggleStatus = function(idx) {
+        const statuses = ['Confirmed', 'Arrived', 'Pending', 'Cancelled'];
+        const currentIdx = statuses.indexOf(reservations[idx].status);
+        const nextStatus = statuses[(currentIdx + 1) % statuses.length];
+        reservations[idx].status = nextStatus;
+        localStorage.setItem('lombok_reservations', JSON.stringify(reservations));
+        renderTable();
+      };
+
+      window.deleteReservation = function(idx) {
+        if (confirm('Hapus data reservasi ini?')) {
+          reservations.splice(idx, 1);
+          localStorage.setItem('lombok_reservations', JSON.stringify(reservations));
+          renderTable();
+        }
+      };
+
+      tableSearch.addEventListener('input', renderTable);
+      statusFilter.addEventListener('change', renderTable);
+
+      // Modal Add Walk-In
+      const addModal = document.getElementById('add-modal');
+      const btnAddWalkin = document.getElementById('btn-add-walkin');
+      const closeAddModal = document.getElementById('close-add-modal');
+      const cancelAddBtn = document.getElementById('cancel-add-btn');
+      const manualForm = document.getElementById('manual-add-form');
+
+      btnAddWalkin.addEventListener('click', () => addModal.classList.remove('hidden'));
+      closeAddModal.addEventListener('click', () => addModal.classList.add('hidden'));
+      cancelAddBtn.addEventListener('click', () => addModal.classList.add('hidden'));
+
+      manualForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const randomNum = Math.floor(1000 + Math.random() * 9000);
+        const newR = {
+          id: `LBI-MDN-${randomNum}`,
+          name: document.getElementById('manual-name').value,
+          phone: document.getElementById('manual-phone').value,
+          date: 'Hari ini',
+          time: document.getElementById('manual-time').value,
+          guests: document.getElementById('manual-guests').value,
+          area: document.getElementById('manual-area').value,
+          event: document.getElementById('manual-event').value,
+          status: 'Confirmed',
+          notes: 'Walk-In / Reservasi Telepon Manual'
+        };
+
+        reservations.unshift(newR);
+        localStorage.setItem('lombok_reservations', JSON.stringify(reservations));
+        addModal.classList.add('hidden');
+        manualForm.reset();
+        renderTable();
+      });
+
+      renderTable();
+    });
+  </script>
+</body>
+</html>
