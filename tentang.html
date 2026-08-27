@@ -102,6 +102,10 @@
       <nav class="hidden lg:flex items-center gap-8">
         <a href="index.html" class="text-on-surface-variant hover:text-primary font-medium text-sm tracking-wide transition-colors">Beranda</a>
         <a href="menu.html" class="text-on-surface-variant hover:text-primary font-medium text-sm tracking-wide transition-colors">Daftar Menu</a>
+        <a href="order.html?meja=01" class="text-on-surface-variant hover:text-primary font-medium text-sm tracking-wide transition-colors flex items-center gap-1">
+          <span class="material-symbols-outlined text-[18px] text-tertiary">qr_code_scanner</span>
+          <span>Pesan di Meja (QR)</span>
+        </a>
         <a href="tentang.html" class="text-primary font-semibold text-sm tracking-wide relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-primary">Tentang Kami</a>
         <a href="event.html" class="text-on-surface-variant hover:text-primary font-medium text-sm tracking-wide transition-colors">Event & Paket</a>
         <a href="lokasi.html" class="text-on-surface-variant hover:text-primary font-medium text-sm tracking-wide transition-colors">Lokasi</a>
@@ -109,7 +113,7 @@
 
       <!-- Desktop Action CTA -->
       <div class="hidden sm:flex items-center gap-4">
-        <a href="admin.html" title="Admin Portal" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors focus:outline-none focus:ring-2 focus:ring-primary">
+        <a href="admin.html" title="Admin & Kasir Portal" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors focus:outline-none focus:ring-2 focus:ring-primary">
           <span class="material-symbols-outlined text-[20px]">manage_accounts</span>
         </a>
         <a href="reservasi.html" class="inline-flex items-center gap-2 bg-primary text-on-primary px-6 py-2.5 rounded-xl font-semibold text-sm shadow-md hover:bg-primary-container hover:shadow-lg transition-all duration-200">
@@ -120,9 +124,9 @@
 
       <!-- Mobile Menu Toggle Button -->
       <div class="flex items-center gap-2 lg:hidden">
-        <a href="reservasi.html" class="bg-primary text-on-primary px-4 py-2 rounded-lg font-semibold text-xs flex items-center gap-1 shadow-sm sm:hidden">
-          <span class="material-symbols-outlined text-[16px]">event_seat</span>
-          <span>Reservasi</span>
+        <a href="order.html?meja=01" class="bg-surface-container text-primary font-bold px-3 py-2 rounded-lg text-xs flex items-center gap-1 border border-outline-variant/40 sm:hidden">
+          <span class="material-symbols-outlined text-[16px] text-tertiary">qr_code_scanner</span>
+          <span>QR Order</span>
         </a>
         <button id="mobile-menu-btn" aria-label="Buka Menu Navigasi" class="p-2 rounded-lg text-on-surface hover:bg-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-primary">
           <span class="material-symbols-outlined text-2xl" id="menu-icon">menu</span>
@@ -139,6 +143,12 @@
       <a href="menu.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary font-medium text-base">
         <span class="material-symbols-outlined text-[20px]">restaurant_menu</span> Daftar Menu
       </a>
+      <a href="order.html?meja=01" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-tertiary hover:bg-surface-container font-semibold text-base">
+        <span class="material-symbols-outlined text-[20px]">qr_code_scanner</span> Pesan di Meja (QR Order)
+      </a>
+      <a href="reservasi.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary font-medium text-base">
+        <span class="material-symbols-outlined text-[20px]">event_seat</span> Reservasi Meja Kalender
+      </a>
       <a href="tentang.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-surface-container text-primary font-semibold text-base">
         <span class="material-symbols-outlined text-[20px]">info</span> Tentang Kami
       </a>
@@ -147,6 +157,9 @@
       </a>
       <a href="lokasi.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary font-medium text-base">
         <span class="material-symbols-outlined text-[20px]">location_on</span> Lokasi & Jam Buka
+      </a>
+      <a href="admin.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary hover:bg-surface-container font-bold text-base">
+        <span class="material-symbols-outlined text-[20px]">shield_person</span> Admin & Kasir Portal
       </a>
       <div class="pt-2">
         <a href="reservasi.html" class="w-full bg-primary text-on-primary py-3 rounded-xl font-bold text-center flex items-center justify-center gap-2 shadow-md">
